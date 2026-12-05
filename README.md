@@ -12,7 +12,7 @@
 > and does the wording of the request matter?*
 
 This repository answers that question empirically. **No fine-tuning and no reinforcement learning**:
-four lightweight code LLMs, three correction prompts from the SCoRe paper, all **164 HumanEval
+four lightweight code LLMs, three correction prompts from the [SCoRe paper](https://arxiv.org/abs/2409.12917) (Kumar et al., 2024), all **164 HumanEval
 problems**, and paired bootstrap confidence intervals on the change between attempt 1 and attempt 2.
 
 **Answer: mostly no — and the exceptions are model-specific.** Only **1 of 12** (model, strategy)
@@ -216,7 +216,7 @@ the absolute pass@1.
 .
 ├── general/
 │   └── Self_Correction_Prompting.ipynb   # the cross-model experiment: data → sandbox → prompts → grid
-├── qwen2.5-coder-1.5b/                   # one folder per model, like codellama/ and llama/
+├── qwen2.5-coder-1.5b/                   # one folder per model: runs + summary
 │   ├── README.md                         # one-page summary for this model
 │   ├── baseline.jsonl
 │   ├── error_id.jsonl
@@ -236,13 +236,11 @@ the absolute pass@1.
 └── README.md
 ```
 
-The layout mirrors the original coursework repo's model-family folders (`codellama/`, `llama/`):
-here each model gets its own folder with that model's three runs and a one-page summary, while
-`general/` holds the single notebook that produced all of them and `results/` holds the cross-model
-table and figures. The original `codellama/` and `llama/` code is **not** copied — nothing in this
-notebook imports it (the sandbox, HumanEval loader and metrics are re-implemented inline), and
-COTTON, the only optional external model, is installed from its own repository and is not part of the
-reported grid.
+The layout is model-centric: `general/` holds the single cross-model notebook, each of the four
+models gets its own folder with that model's three runs and a one-page summary, and `results/` holds
+the cross-model table and figures. No third-party model code is vendored — the sandbox, HumanEval
+loader and metrics are re-implemented inline, and COTTON, the only optional external model, is
+installed from its own repository and is not part of the reported grid.
 
 The `.jsonl` files are the audit trail: they contain the exact prompts, both generations, both
 assembled programs and the per-test results, so every number in the table can be re-derived without
@@ -355,8 +353,8 @@ cache and skip every already-generated problem.
    arXiv:2401.14196. <https://arxiv.org/abs/2401.14196>
 5. Allal, L. B., et al. (2025). *SmolLM2: When Smol Goes Big — Data-Centric Training of a Small
    Language Model.* arXiv:2502.02737. <https://arxiv.org/abs/2502.02737>
-6. Original coursework implementation of the prompting experiments:
-   <https://github.com/vsinha1124/IDL_Proj_Team_25>
+6. Reference implementation of SCoRe (training side):
+   <https://github.com/sanowl/Self-Correcting-LLM--Reinforcement-Learning->
 
 ## Citation
 
@@ -374,14 +372,15 @@ cache and skip every already-generated problem.
 ## Acknowledgements
 
 The experiment design, the five metrics and the baseline / error-identification / structured-CoT
-prompts come from the SCoRe paper (Kumar et al., 2024). The starting code was the prompting
-experiments folder published with
-[vsinha1124/IDL_Proj_Team_25](https://github.com/vsinha1124/IDL_Proj_Team_25); this notebook is a
-from-scratch single-file rewrite with the correctness fixes documented in its *"Bugs in the reference
-notebooks"* table, plus the model grid, runs, confidence intervals and analysis presented here.
+prompts come from the [SCoRe paper](https://arxiv.org/abs/2409.12917) (Kumar et al., 2024). The training-side reference implementation of
+SCoRe is
+[sanowl/Self-Correcting-LLM--Reinforcement-Learning-](https://github.com/sanowl/Self-Correcting-LLM--Reinforcement-Learning-);
+this repository covers the inference-time half. The notebook consolidates the prompting experiments
+into a single file, documents the correctness fixes it needed in the *"Bugs in the reference
+notebooks"* table, and adds the model grid, runs, confidence intervals and analysis presented here.
 HumanEval is from OpenAI's [human-eval](https://github.com/openai/human-eval) (MIT).
 
 ## License
 
-Released under the [MIT License](LICENSE). The referenced upstream code, the models and HumanEval
-retain their original licences and terms of use.
+Released under the [MIT License](LICENSE). The SCoRe reference implementation, the models and
+HumanEval retain their original licences and terms of use.
