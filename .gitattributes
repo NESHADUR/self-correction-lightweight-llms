@@ -1,0 +1,15 @@
+# Normalise line endings so the repo behaves the same on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.gif binary
+*.pdf binary
+*.safetensors binary
+*.bin binary
+
+# Data: one JSON object per line, keep LF
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.ipynb text eol=lf

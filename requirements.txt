@@ -1,0 +1,19 @@
+# Python 3.10+ and a CUDA GPU (24 GB recommended for the full grid).
+# CPU-only works for the pipeline check, not for reproducing the results.
+
+# Core inference stack
+torch>=2.1
+transformers>=4.44
+accelerate>=0.34
+bitsandbytes>=0.43          # 4-bit NF4; CUDA only
+huggingface_hub>=0.24
+
+# Data and analysis
+datasets>=3.0               # fallback if data/human-eval-v2-20210705.jsonl is missing
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+tqdm>=4.66
+
+# Notebook
+jupyterlab>=4.0

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the repository as below."
+title: "Self-Correction in Lightweight LLMs for Coding Tasks: Inference-Time Prompting Experiments on HumanEval"
+type: software
+authors:
+  - family-names: Rahman
+    given-names: Md Neshadur
+year: 2026
+url: "https://github.com/NESHADUR/self-correction-lightweight-llms"
+repository-code: "https://github.com/NESHADUR/self-correction-lightweight-llms"
+license: MIT
+keywords:
+  - self-correction
+  - large language models
+  - code generation
+  - HumanEval
+  - prompting
+  - lightweight models
+identifiers:
+  - type: url
+    value: "https://github.com/NESHADUR/self-correction-lightweight-llms"
